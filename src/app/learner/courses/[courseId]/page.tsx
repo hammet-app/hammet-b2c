@@ -457,17 +457,20 @@ export default function CourseDetailsPage({ params }: CourseDetailsPageProps) {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.05 }}
                       className={cn(
-                        "group relative overflow-hidden rounded-2xl border p-5 transition-all duration-200 sm:p-6",
+                        "group relative cursor-pointer overflow-hidden rounded-2xl border p-5 transition-all duration-200 sm:p-6",
                         moduleCanOpen
                           ? "border-black/[0.06] bg-white hover:border-purple-300 hover:shadow-md dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:border-purple-500/40"
                           : "border-black/[0.05] bg-slate-50/60 dark:border-white/[0.04] dark:bg-white/[0.01]",
                       )}
                     >
-                      <div className="flex items-start gap-4">
-                        <button
-                          type="button"
-                          onClick={() => handleOpenModule(module)}
-                          aria-label={`${moduleCanOpen ? "Open" : "Unlock"} ${module.title}`}
+                      <button
+                        type="button"
+                        onClick={() => handleOpenModule(module)}
+                        aria-label={`${expandedModuleId === module.id ? "Collapse" : moduleCanOpen ? "Open" : "Unlock"} ${module.title}`}
+                        aria-expanded={expandedModuleId === module.id}
+                        className="flex w-full items-start gap-4 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-4 dark:focus-visible:ring-cyan-400 dark:focus-visible:ring-offset-[#0D0A17]"
+                      >
+                        <span
                           className={cn(
                             "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-sm font-bold shadow-sm transition",
                             isCompleted
@@ -476,6 +479,7 @@ export default function CourseDetailsPage({ params }: CourseDetailsPageProps) {
                                 ? "bg-purple-100 text-purple-700 group-hover:scale-105 dark:bg-purple-500/20 dark:text-purple-300"
                                 : "bg-slate-200 text-slate-500 dark:bg-slate-800 dark:text-slate-400",
                           )}
+                          aria-hidden="true"
                         >
                           {isCompleted ? (
                             <Check className="h-5 w-5" />
@@ -484,7 +488,7 @@ export default function CourseDetailsPage({ params }: CourseDetailsPageProps) {
                           ) : (
                             <Lock className="h-5 w-5" />
                           )}
-                        </button>
+                        </span>
 
                         <div className="min-w-0 flex-1">
                           <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
@@ -527,42 +531,26 @@ export default function CourseDetailsPage({ params }: CourseDetailsPageProps) {
                             </div>
                           </div>
 
-                          <button
-                            type="button"
-                            onClick={() => handleOpenModule(module)}
-                            aria-expanded={expandedModuleId === module.id}
-                            className="text-left text-base font-bold text-slate-900 transition-colors hover:text-purple-600 dark:text-white dark:hover:text-cyan-400"
-                          >
+                          <span className="text-base font-bold text-slate-900 transition-colors group-hover:text-purple-600 dark:text-white dark:group-hover:text-cyan-400">
                             {module.title}
-                          </button>
+                          </span>
 
                           <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400 sm:text-sm">
                             {module.description}
                           </p>
                         </div>
 
-                        {/* Dropdown toggle button */}
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleOpenModule(module);
-                          }}
-                          aria-label={
-                            expandedModuleId === module.id
-                              ? `Collapse ${module.title}`
-                              : `Expand ${module.title}`
-                          }
-                          aria-expanded={expandedModuleId === module.id}
-                          className="self-center text-slate-300 transition hover:text-purple-600 dark:text-slate-600 dark:hover:text-cyan-400"
+                        <span
+                          className="self-center text-slate-300 transition group-hover:text-purple-600 dark:text-slate-600 dark:group-hover:text-cyan-400"
+                          aria-hidden="true"
                         >
                           {expandedModuleId === module.id ? (
                             <ChevronUp className="h-5 w-5" />
                           ) : (
                             <ChevronDown className="h-5 w-5" />
                           )}
-                        </button>
-                      </div>
+                        </span>
+                      </button>
 
                       {/* Expanded content */}
                       <AnimatePresence>
