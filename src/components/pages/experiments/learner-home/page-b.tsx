@@ -14,7 +14,6 @@ import {
   CheckCircle2,
   HelpCircle,
   Lock,
-  ShieldCheck,
   Workflow,
 } from "lucide-react";
 import { GlowingMagicSparkle } from "@/components/ui/vibrant-ai-icons";
@@ -23,7 +22,6 @@ import {
   KnowledgeAppleIcon,
   MilestoneSignIcon,
   TerminalDoodleIcon,
-  NeuroBotIcon,
 } from "@/components/ui/character-icons";
 import { LearningSnapshot } from "@/components/layout/learner/learning-snapshot";
 
@@ -757,7 +755,8 @@ export default function LearnerHomePage() {
             </div>
           </motion.section>
 
-          {/* Passport */}
+          {/* Passport is unavailable while this destination is closed. */}
+          {/*
           <motion.section
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -777,7 +776,6 @@ export default function LearnerHomePage() {
               href="/learner/passport"
               className="group relative block min-h-[220px] overflow-hidden rounded-2xl bg-[#EDE9FE] p-7 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:bg-[#21183A]"
             >
-              {/* Huge glowing Accreditation Shield Icon in Bottom Right */}
               <div className="pointer-events-none absolute -right-6 -bottom-8 z-0 opacity-30 dark:opacity-25 transition-transform duration-700 group-hover:scale-105">
                 <svg
                   width="220"
@@ -829,6 +827,7 @@ export default function LearnerHomePage() {
               </div>
             </Link>
           </motion.section>
+          */}
         </div>
       </div>
     </div>

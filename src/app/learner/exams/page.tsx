@@ -41,11 +41,42 @@ export default function ExamsPage() {
         const accessibleCourses = (entitlements.courses ?? []).filter(
           (course) => course.isEntitled && course.isEnrolled,
         );
+        const entitledSchools = (entitlements.schools ?? []).filter(
+          (school) => school.isEntitled,
+        );
+        const schoolCourseResults = await Promise.allSettled(
+          entitledSchools.map((school) =>
+            learnerApi.getAiSchoolCourses(
+              school.id,
+              accessToken,
+              refreshToken,
+            ),
+          ),
+        );
+        const accessibleCourseIds = new Set(
+          accessibleCourses.map((course) => course.id),
+        );
+        let unexpectedFailures = 0;
+
+        for (const result of schoolCourseResults) {
+          if (result.status === "fulfilled") {
+            for (const course of result.value.courses) {
+              if (course.isEntitled && course.isEnrolled) {
+                accessibleCourseIds.add(course.id);
+              }
+            }
+          } else if (
+            !(result.reason instanceof ApiError && [403, 404].includes(result.reason.status))
+          ) {
+            unexpectedFailures += 1;
+          }
+        }
+
         const results = await Promise.allSettled(
-          accessibleCourses.map(async (courseStatus) => {
+          [...accessibleCourseIds].map(async (courseId) => {
             const [course, exam] = await Promise.all([
-              learnerApi.getCourse(courseStatus.id, accessToken, refreshToken),
-              learnerApi.getCourseExam(courseStatus.id, accessToken, refreshToken),
+              learnerApi.getCourse(courseId, accessToken, refreshToken),
+              learnerApi.getCourseExam(courseId, accessToken, refreshToken),
             ]);
             return { course, exam };
           }),
@@ -54,7 +85,6 @@ export default function ExamsPage() {
         if (cancelled) return;
 
         const nextItems: CourseExam[] = [];
-        let unexpectedFailures = 0;
         for (const result of results) {
           if (result.status === "fulfilled") {
             nextItems.push(result.value);

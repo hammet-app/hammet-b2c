@@ -5,7 +5,6 @@ import { useMemo } from "react";
 import { motion } from "motion/react";
 import {
   ArrowUpRight,
-  BookOpen,
   FolderKanban,
 } from "lucide-react";
 import { GlowingMagicSparkle } from "@/components/ui/vibrant-ai-icons";
@@ -153,7 +152,8 @@ export default function LearnerHomePage() {
             </div>
           </motion.section>
 
-          {/* Passport */}
+          {/* Passport is unavailable while this destination is closed. */}
+          {/*
           <motion.section
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -197,6 +197,7 @@ export default function LearnerHomePage() {
               </div>
             </Link>
           </motion.section>
+          */}
         </div>
       </div>
     </div>
