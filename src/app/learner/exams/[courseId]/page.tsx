@@ -15,7 +15,7 @@ type ExamPageProps = { params: Promise<{ courseId: string }> };
 export default function CourseExamPage({ params }: ExamPageProps) {
   const { courseId } = use(params);
   const { accessToken, refreshToken } = useAuth();
-  const examsEnabled = useFeatureFlag("learner_course_exams");
+  const examsEnabled = useFeatureFlag("exam");
   const [course, setCourse] = useState<PublishedCourse | null>(null);
   const [exam, setExam] = useState<LearnerQuiz | null>(null);
   const [attempt, setAttempt] = useState<QuizAttempt | null>(null);

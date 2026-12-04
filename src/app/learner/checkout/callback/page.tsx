@@ -5,12 +5,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "motion/react";
 import {
-  CheckCircle2,
-  Clock,
   ArrowRight,
   ShieldCheck,
-  Zap,
-  BookOpen,
   AlertTriangle,
   RotateCcw,
   RefreshCw,
@@ -226,33 +222,8 @@ function PaystackCallbackContent() {
           Payment Successful! 🎉
         </h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          Congratulations! Your payment has been securely confirmed on Paystack
-          and your course access is ready.
+          Your payment is confirmed and your course access is ready.
         </p>
-      </div>
-
-      {/* ── INFORMATIVE CLOUD SYNC & REASSURANCE NOTICE ─────────────────── */}
-      <div className="mt-6 rounded-2xl border border-amber-500/25 bg-amber-50/70 p-4.5 text-left dark:border-amber-400/20 dark:bg-amber-400/[0.06]">
-        <div className="flex items-start gap-3">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 mt-0.5">
-            <Clock className="h-4 w-4 animate-pulse" />
-          </div>
-          <div className="flex-1 text-xs">
-            <div className="flex flex-wrap items-center gap-2 font-bold text-amber-900 dark:text-amber-200">
-              <span>Course Access Notice</span>
-              <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:text-emerald-300">
-                Instant Access Active
-              </span>
-            </div>
-            <p className="mt-1 leading-relaxed text-amber-800/90 dark:text-amber-300/80 text-[11px] sm:text-xs">
-              Your course access has been activated immediately on your profile!
-              Please note that cloud ledger and dashboard progress
-              synchronization may take up to 2–3 minutes during peak network
-              periods, but your courses are unlocked and available to study
-              immediately without delay.
-            </p>
-          </div>
-        </div>
       </div>
 
       {/* Official Digital Receipt Card */}
