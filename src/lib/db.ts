@@ -16,7 +16,7 @@ export interface CachedSession {
   cachedAt: string;
 }
 
-export type CartItemType = "ai_school" | "course" | "profile";
+export type CartItemType = "ai_school" | "course";
 export type CartSyncStatus = "synced" | "pending" | "failed";
 
 export interface DexieCartItem {

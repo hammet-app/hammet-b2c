@@ -352,12 +352,12 @@ export default function CourseDetailsPage({ params }: CourseDetailsPageProps) {
                 )}
               </div>
 
-              <h1 className="flex items-start gap-3 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl lg:text-4xl">
+              <h1 className="flex items-start gap-3 text-2xl font-black leading-tight tracking-tight text-slate-900 dark:text-white sm:text-3xl lg:text-4xl">
                 <TitleIcon icon={GraduationCap} tone="violet" size="md" />
                 <span>{course.title}</span>
               </h1>
 
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+              <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-base">
                 {course.description}
               </p>
 

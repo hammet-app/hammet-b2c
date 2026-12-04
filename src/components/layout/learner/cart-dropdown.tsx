@@ -1,12 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ShoppingCart, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { cartApi } from "@/lib/api/cart";
-import { getCartItemsFromDB } from "@/lib/db";
 import { useAuth } from "@/lib/auth/auth-context";
 import { BackendProductTypeDto, CartItemResponse } from "@/lib/api/types";
 import { useRouter } from "next/navigation";
@@ -43,6 +42,7 @@ export function CartDropdown() {
   const [cartLoading, setCartLoading] = useState(true);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [cartError, setCartError] = useState<string | null>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   //const getTotal = useCart((state) => state.getTotal);
   //const couponCode = useCart((state) => state.couponCode);
   //const discountPercentage = useCart((state) => state.discountPercentage);
@@ -90,6 +90,30 @@ export function CartDropdown() {
   }, [fetchCart]);
 
   useEffect(() => {
+    if (!open) return;
+
+    function handlePointerDown(event: PointerEvent) {
+      if (
+        event.target instanceof Node &&
+        !dropdownRef.current?.contains(event.target)
+      ) {
+        setOpen(false);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  useEffect(() => {
     const handleCartUpdated = () => {
       // Trigger a fresh fetch when another component updates the cart.
       fetchCart();
@@ -109,16 +133,6 @@ export function CartDropdown() {
     try {
       setCheckoutLoading(true);
 
-      // Best effort pre-sync: ensure any pending local cart items exist on the remote backend
-      try {
-        const localItems = await getCartItemsFromDB();
-        for (const item of localItems) {
-          await cartApi.addItem(item, accessToken);
-        }
-      } catch (syncErr) {
-        console.warn("Pre-checkout cart sync warning:", syncErr);
-      }
-
       const orderResponse = await cartApi.checkout(accessToken, refreshToken);
       sessionStorage.setItem("checkoutOrder", JSON.stringify(orderResponse));
 
@@ -129,20 +143,18 @@ export function CartDropdown() {
       setCartError("We couldn’t prepare checkout. Please try again.");
     } finally {
       setCheckoutLoading(false);
-      setOpen(false);
     }
   };
 
   return (
-    <div
-      className="relative z-50"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-    >
-      <Link
-        href="/learner/checkout"
+    <div className="relative z-50" ref={dropdownRef}>
+      <button
+        type="button"
         className="relative flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
-        aria-label="View Cart"
+        aria-label="View cart"
+        aria-expanded={open}
+        aria-controls="learner-cart-dropdown"
+        onClick={() => setOpen((current) => !current)}
       >
         <ShoppingCart className="h-5 w-5" />
         {cartItems.length > 0 && (
@@ -150,11 +162,12 @@ export function CartDropdown() {
             {cartItems.length}
           </span>
         )}
-      </Link>
+      </button>
 
       <AnimatePresence>
         {open && (
           <motion.div
+            id="learner-cart-dropdown"
             initial={{ opacity: 0, y: 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
@@ -175,6 +188,7 @@ export function CartDropdown() {
                   <p className="text-sm font-medium">Your cart is empty.</p>
                   <Link
                     href="/learner/ai-schools"
+                    onClick={() => setOpen(false)}
                     className="mt-2 text-xs text-purple-600 hover:underline dark:text-cyan-400"
                   >
                     Keep shopping
