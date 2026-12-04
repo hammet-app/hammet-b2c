@@ -1,15 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "motion/react";
 import {
   Activity,
-  ArrowRight,
   Award,
   CheckCircle2,
   ClipboardCheck,
   FolderKanban,
-  Sparkles,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils/utils";
@@ -134,14 +131,6 @@ export function LearningSnapshot({ className }: { className?: string }) {
             </div>
           </div>
 
-          <Link
-            href="/learner/projects"
-            className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 transition-colors hover:text-purple-800 dark:text-cyan-400 dark:hover:text-cyan-300"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Continue in Project Workspace</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
         </div>
 
         {/* Live metrics */}
