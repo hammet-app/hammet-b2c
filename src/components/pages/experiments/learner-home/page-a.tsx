@@ -1,12 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo } from "react";
 import { motion } from "motion/react";
-import {
-  ArrowUpRight,
-  FolderKanban,
-} from "lucide-react";
 import { GlowingMagicSparkle } from "@/components/ui/vibrant-ai-icons";
 
 import { useAuth } from "@/lib/auth/auth-context";
@@ -100,105 +95,7 @@ export default function LearnerHomePage() {
           </div>
         </motion.section>
 
-        {/* Supporting sections */}
-        <div className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
-          {/* Work */}
-          <motion.section
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.12 }}
-          >
-            <div className="mb-4 flex items-end justify-between">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  Evidence
-                </p>
-                <h2 className="mt-1 text-xl font-semibold tracking-[-0.03em]">
-                  Your work
-                </h2>
-              </div>
 
-              <Link
-                href="/learner/projects"
-                className="hidden items-center gap-1 text-sm font-medium text-purple-700 hover:text-purple-800 dark:text-cyan-400 sm:flex"
-              >
-                View projects
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="relative min-h-[220px] overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-7 dark:border-white/[0.06] dark:bg-white/[0.03]">
-              <div className="flex h-full min-h-[164px] flex-col justify-between">
-                <div>
-                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-600 dark:bg-purple-500/10 dark:text-purple-300">
-                    <FolderKanban className="h-5 w-5" />
-                  </div>
-
-                  <h3 className="text-lg font-semibold tracking-[-0.025em]">
-                    Nothing here yet.
-                  </h3>
-
-                  <p className="mt-2 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
-                    Projects you complete on Hammet will appear here as
-                    evidence of what you can build and do.
-                  </p>
-                </div>
-
-                <p className="mt-6 text-xs font-medium text-slate-400">
-                  Your first projects will arrive with School of AI
-                  Foundations.
-                </p>
-              </div>
-            </div>
-          </motion.section>
-
-          {/* Passport is unavailable while this destination is closed. */}
-          {/*
-          <motion.section
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.18 }}
-          >
-            <div className="mb-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
-                Identity
-              </p>
-              <h2 className="mt-1 text-xl font-semibold tracking-[-0.03em]">
-                Digital Passport
-              </h2>
-            </div>
-
-            <Link
-              href="/learner/passport"
-              className="group relative block min-h-[220px] overflow-hidden rounded-2xl bg-[#EDE9FE] p-7 transition-transform duration-300 hover:-translate-y-0.5 dark:bg-[#21183A]"
-            >
-              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-purple-400/20 blur-2xl transition-transform duration-500 group-hover:scale-125" />
-
-              <div className="relative flex h-full min-h-[164px] flex-col justify-between">
-                <div>
-                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/80 text-purple-700 dark:bg-white/[0.08] dark:text-purple-300">
-                    <BookOpen className="h-5 w-5" />
-                  </div>
-
-                  <h3 className="text-lg font-semibold tracking-[-0.025em]">
-                    Your professional record.
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                    Your profile will bring together what you&apos;ve learned,
-                    built, and demonstrated.
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-1 text-sm font-semibold text-purple-700 dark:text-cyan-400">
-                  View passport
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </div>
-              </div>
-            </Link>
-          </motion.section>
-          */}
-        </div>
       </div>
     </div>
   );

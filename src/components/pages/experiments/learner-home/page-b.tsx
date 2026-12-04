@@ -7,7 +7,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  FolderKanban,
   Brain,
   Sparkles,
   GraduationCap,
@@ -21,9 +20,7 @@ import { TitleIcon, DoodleKicker } from "@/components/ui/section-title";
 import {
   KnowledgeAppleIcon,
   MilestoneSignIcon,
-  TerminalDoodleIcon,
 } from "@/components/ui/character-icons";
-import { LearningSnapshot } from "@/components/layout/learner/learning-snapshot";
 
 import { useAuth } from "@/lib/auth/auth-context";
 import { learnerApi } from "@/lib/api/learner";
@@ -436,8 +433,6 @@ export default function LearnerHomePage() {
             </p>
           </div>
 
-          <LearningSnapshot />
-
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
             {/* Card 1: Courses & modules */}
             <motion.div
@@ -619,216 +614,11 @@ export default function LearnerHomePage() {
               </Link>
             </motion.div>
 
-            {/* Card 3: Project workspace */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              className="group relative md:col-span-2 overflow-hidden rounded-3xl border border-black/[0.06] bg-white p-7 shadow-sm transition-all hover:shadow-md dark:border-white/[0.06] dark:bg-white/[0.02]"
-            >
-              <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-                <div className="max-w-xl">
-                  <span className="text-xs font-semibold text-purple-600 dark:text-cyan-400">
-                    Project workspace
-                  </span>
-                  <h3 className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
-                    Turn each module into something you can show.
-                  </h3>
-                  <p className="mt-1 max-w-lg text-xs text-slate-600 dark:text-slate-400">
-                    Submit your project link, track your progress, and keep every build in one place.
-                  </p>
-                  <Link
-                    href="/learner/projects"
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-purple-700 transition-colors hover:text-purple-800 dark:text-cyan-400 dark:hover:text-cyan-300"
-                  >
-                    Open project workspace
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </Link>
-                </div>
 
-                {/* Sample project submission card */}
-                <div className="w-full max-w-sm rounded-2xl border border-black/[0.06] bg-slate-50/70 p-4 shadow-sm dark:border-white/[0.06] dark:bg-white/[0.02]">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-100 text-purple-700 dark:bg-purple-500/15 dark:text-cyan-300">
-                        <FolderKanban className="h-4 w-4" />
-                      </span>
-                      <div>
-                        <p className="text-xs font-bold text-slate-900 dark:text-white">
-                          Practice: testing instructions for AI
-                        </p>
-                        <p className="text-[10px] text-slate-400">Project submission</p>
-                      </div>
-                    </div>
-                    <span className="shrink-0 whitespace-nowrap rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
-                      In progress
-                    </span>
-                  </div>
-
-                  <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-black/[0.05] bg-white px-2.5 py-1.5 text-[10px] text-slate-500 dark:border-white/[0.06] dark:bg-white/[0.03] dark:text-slate-400">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
-                    github.com/your-name/project
-                  </div>
-
-                  <div className="mt-3 flex items-center justify-between text-[10px] font-semibold text-slate-400">
-                    <span>Progress</span>
-                    <span className="text-purple-600 dark:text-cyan-400">65%</span>
-                  </div>
-                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10">
-                    <div className="h-full w-[65%] rounded-full bg-purple-600 dark:bg-cyan-400" />
-                  </div>
-                </div>
-              </div>
-            </motion.div>
           </div>
         </div>
 
-        {/* Supporting sections with Huge Glowing Line-Art Icons */}
-        <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
-          {/* Work / Evidence */}
-          <motion.section
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.12 }}
-          >
-            <div className="mb-4 flex items-end justify-between">
-              <div>
-                <DoodleKicker tone="indigo" icon={<TerminalDoodleIcon size="sm" />}>
-                  Evidence
-                </DoodleKicker>
-                <h2 className="mt-2 flex items-center gap-2 text-xl font-semibold tracking-[-0.03em]">
-                  <TitleIcon icon={FolderKanban} tone="indigo" size="sm" />
-                  <span>Your work</span>
-                </h2>
-              </div>
 
-              <Link
-                href="/learner/projects"
-                className="hidden items-center gap-1 text-sm font-medium text-purple-700 hover:text-purple-800 dark:text-cyan-400 sm:flex"
-              >
-                View projects
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="group relative min-h-[220px] overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-7 shadow-sm transition-all hover:shadow-md dark:border-white/[0.06] dark:bg-white/[0.03]">
-              {/* Huge glowing Code Terminal & Quantum Flask Icon in Bottom Right */}
-              <div className="pointer-events-none absolute -right-6 -bottom-8 z-0 opacity-25 dark:opacity-20 transition-transform duration-700 group-hover:scale-105">
-                <svg
-                  width="220"
-                  height="220"
-                  viewBox="0 0 200 200"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="text-purple-600 dark:text-cyan-400 drop-shadow-[0_0_16px_rgba(168,85,247,0.3)] animate-pulse"
-                >
-                  <rect x="25" y="30" width="150" height="110" rx="14" stroke="currentColor" strokeWidth="3" />
-                  <path d="M25 60H175" stroke="currentColor" strokeWidth="2" />
-                  <circle cx="45" cy="45" r="3" fill="currentColor" />
-                  <circle cx="58" cy="45" r="3" fill="currentColor" />
-                  <circle cx="71" cy="45" r="3" fill="currentColor" />
-                  <path d="M50 90L70 105L50 120" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M85 120H125" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                </svg>
-              </div>
-
-              <div className="relative z-10 flex h-full min-h-[164px] flex-col justify-between">
-                <div>
-                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-600 dark:bg-purple-500/10 dark:text-purple-300">
-                    <FolderKanban className="h-5 w-5" />
-                  </div>
-
-                  <h3 className="text-lg font-semibold tracking-[-0.025em]">
-                    Nothing here yet.
-                  </h3>
-
-                  <p className="mt-2 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
-                    Projects you complete on Hammet will appear here as
-                    verifiable evidence of what you can build and do.
-                  </p>
-                </div>
-
-                <p className="mt-6 text-xs font-medium text-slate-400">
-                  Your first projects will arrive with School of AI Foundations.
-                </p>
-              </div>
-            </div>
-          </motion.section>
-
-          {/* Passport is unavailable while this destination is closed. */}
-          {/*
-          <motion.section
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.18 }}
-          >
-            <div className="mb-4">
-              <DoodleKicker tone="amber" icon={<NeuroBotIcon size="sm" />}>
-                Identity
-              </DoodleKicker>
-              <h2 className="mt-2 flex items-center gap-2 text-xl font-semibold tracking-[-0.03em]">
-                <TitleIcon icon={ShieldCheck} tone="amber" size="sm" />
-                <span>Digital Passport</span>
-              </h2>
-            </div>
-
-            <Link
-              href="/learner/passport"
-              className="group relative block min-h-[220px] overflow-hidden rounded-2xl bg-[#EDE9FE] p-7 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:bg-[#21183A]"
-            >
-              <div className="pointer-events-none absolute -right-6 -bottom-8 z-0 opacity-30 dark:opacity-25 transition-transform duration-700 group-hover:scale-105">
-                <svg
-                  width="220"
-                  height="220"
-                  viewBox="0 0 200 200"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="text-purple-700 dark:text-purple-300 drop-shadow-[0_0_16px_rgba(147,51,234,0.35)]"
-                >
-                  <path
-                    d="M100 20L160 50V110C160 150 100 180 100 180C100 180 40 150 40 110V50L100 20Z"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    fill="currentColor"
-                    fillOpacity="0.05"
-                  />
-                  <path
-                    d="M80 100L95 115L125 85"
-                    stroke="currentColor"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-
-              <div className="relative z-10 flex h-full min-h-[164px] flex-col justify-between">
-                <div>
-                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/80 text-purple-700 dark:bg-white/[0.08] dark:text-purple-300">
-                    <BookOpen className="h-5 w-5" />
-                  </div>
-
-                  <h3 className="text-lg font-semibold tracking-[-0.025em]">
-                    Your professional record.
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                    Your profile will bring together what you&apos;ve learned,
-                    built, and demonstrated.
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-1 text-sm font-semibold text-purple-700 dark:text-cyan-400">
-                  View passport
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </div>
-              </div>
-            </Link>
-          </motion.section>
-          */}
-        </div>
       </div>
     </div>
   );
