@@ -12,7 +12,7 @@ export type ProfileOnboardingDto = {
   interests: InterestDto[];
 };
 
-export type BackendProductTypeDto = "course" | "profile" | "ai_school";
+export type BackendProductTypeDto = "course" | "ai_school";
 
 export interface AddToCartRequestDto {
   product_type: BackendProductTypeDto;

@@ -15,8 +15,6 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
-  ClipboardCheck,
-  FolderKanban,
   Home,
   LogOut,
   Menu,
@@ -55,11 +53,12 @@ const navigation: {
     href: "/learner/learn",
     icon: BookOpen,
   },
-  {
-    label: "Quizzes",
-    href: "/learner/quizzes",
-    icon: ClipboardCheck,
-  },
+  // Quizzes are hidden from learner navigation while this area is closed.
+  // {
+  //   label: "Quizzes",
+  //   href: "/learner/quizzes",
+  //   icon: ClipboardCheck,
+  // },
   {
     label: "Exams",
     href: "/learner/exams",

@@ -177,10 +177,10 @@ export function CourseCard({
                 Course
               </span>
             </div>
-            <h3 className="text-xl font-semibold tracking-[-0.03em]">
+            <h3 className="text-xl font-bold leading-tight tracking-[-0.03em]">
               {course.title}
             </h3>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">
               {course.description}
             </p>
           </Link>

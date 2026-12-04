@@ -143,7 +143,7 @@ export const cartApi = {
   /**
    * Item mutation helpers:
    * Adds item to backend PostgreSQL database cart table via PATCH /learner/cart/add.
-   * Payload: { product_type: "ai_school" | "course" | "profile", product_id: string }
+   * Payload: { product_type: "ai_school" | "course", product_id: string }
    */
   addItem: async (
     item: DexieCartItem,
