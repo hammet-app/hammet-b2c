@@ -10,7 +10,8 @@ import { ApiError } from "@/lib/api/api-client";
 import type { LearnerQuiz, PublishedCourse } from "@/lib/api/types/learner";
 import { useFeatureFlag } from "@/lib/features/use-feature-flag";
 
-type CourseExam = { course: PublishedCourse; exam: LearnerQuiz };
+type CourseForExam = Pick<PublishedCourse, "id" | "title" | "position">;
+type CourseExam = { course: CourseForExam; exam: LearnerQuiz };
 
 export default function ExamsPage() {
   const { accessToken, refreshToken } = useAuth();
@@ -18,6 +19,7 @@ export default function ExamsPage() {
   const [items, setItems] = useState<CourseExam[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [partialError, setPartialError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
@@ -32,6 +34,7 @@ export default function ExamsPage() {
 
       setLoading(true);
       setError(null);
+      setPartialError(null);
 
       try {
         const entitlements = await learnerApi.getEntitlements(
@@ -53,8 +56,8 @@ export default function ExamsPage() {
             ),
           ),
         );
-        const accessibleCourseIds = new Set(
-          accessibleCourses.map((course) => course.id),
+        const coursesById = new Map<string, CourseForExam>(
+          accessibleCourses.map((course) => [course.id, course]),
         );
         let unexpectedFailures = 0;
 
@@ -62,22 +65,21 @@ export default function ExamsPage() {
           if (result.status === "fulfilled") {
             for (const course of result.value.courses) {
               if (course.isEntitled && course.isEnrolled) {
-                accessibleCourseIds.add(course.id);
+                coursesById.set(course.id, course);
               }
             }
-          } else if (
-            !(result.reason instanceof ApiError && [403, 404].includes(result.reason.status))
-          ) {
+          } else {
             unexpectedFailures += 1;
           }
         }
 
         const results = await Promise.allSettled(
-          [...accessibleCourseIds].map(async (courseId) => {
-            const [course, exam] = await Promise.all([
-              learnerApi.getCourse(courseId, accessToken, refreshToken),
-              learnerApi.getCourseExam(courseId, accessToken, refreshToken),
-            ]);
+          [...coursesById.entries()].map(async ([courseId, course]) => {
+            const exam = await learnerApi.getCourseExam(
+              courseId,
+              accessToken,
+              refreshToken,
+            );
             return { course, exam };
           }),
         );
@@ -89,7 +91,7 @@ export default function ExamsPage() {
           if (result.status === "fulfilled") {
             nextItems.push(result.value);
           } else if (
-            !(result.reason instanceof ApiError && [403, 404].includes(result.reason.status))
+            !(result.reason instanceof ApiError && result.reason.status === 404)
           ) {
             unexpectedFailures += 1;
           }
@@ -101,13 +103,14 @@ export default function ExamsPage() {
             a.course.title.localeCompare(b.course.title),
         );
         setItems(nextItems);
-        if (unexpectedFailures > 0 && nextItems.length === 0) {
-          setError("We couldn't load your exams right now. Please try again.");
+        if (unexpectedFailures > 0) {
+          setPartialError("Some exams couldn’t be loaded. You can still open the exams shown here or try again.");
         }
       } catch (loadError) {
         if (cancelled) return;
         console.error("Failed to load course exams:", loadError);
         setError("We couldn't load your exams right now. Please try again.");
+        setPartialError(null);
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -147,9 +150,9 @@ export default function ExamsPage() {
           <div className="grid gap-4 sm:grid-cols-2" aria-busy="true" aria-label="Loading exams">
             {[1, 2].map((item) => <div key={item} className="h-40 animate-pulse rounded-2xl bg-white dark:bg-white/[0.04]" />)}
           </div>
-        ) : error ? (
+        ) : error || (partialError && items.length === 0) ? (
           <section className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center dark:border-rose-500/20 dark:bg-rose-500/[0.06]">
-            <p className="text-sm text-rose-800 dark:text-rose-200">{error}</p>
+            <p className="text-sm text-rose-800 dark:text-rose-200">{error ?? partialError}</p>
             <button type="button" onClick={() => setReloadKey((value) => value + 1)} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-purple-600 px-4 py-2 text-sm font-bold text-white dark:bg-cyan-400 dark:text-slate-950">
               <RefreshCw className="h-4 w-4" /> Try again
             </button>
@@ -163,6 +166,8 @@ export default function ExamsPage() {
             </p>
           </section>
         ) : (
+          <>
+          {partialError && <p role="status" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-400/20 dark:bg-amber-400/[0.06] dark:text-amber-200">{partialError}</p>}
           <div className="grid gap-4 sm:grid-cols-2">
             {items.map(({ course, exam }) => (
               <Link
@@ -182,6 +187,7 @@ export default function ExamsPage() {
               </Link>
             ))}
           </div>
+          </>
         )}
       </div>
     </main>
