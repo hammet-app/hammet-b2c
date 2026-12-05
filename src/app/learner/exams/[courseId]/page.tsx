@@ -137,19 +137,6 @@ export default function CourseExamPage({ params }: ExamPageProps) {
     setError(null);
     try {
       await Promise.all(Object.values(saveQueuesRef.current));
-      if (!timedOut) {
-        await Promise.all(
-          questions.map((question) =>
-            learnerApi.saveQuizAnswer(
-              attempt.id,
-              question.id,
-              answers[question.id],
-              accessToken,
-              refreshToken,
-            ),
-          ),
-        );
-      }
       await learnerApi.submitQuizAttempt(attempt.id, accessToken, refreshToken);
       setSubmitted(true);
     } catch (submitError) {
