@@ -73,7 +73,7 @@ import { toPagination } from "../support";
 export function toAiSchool(dto: AiSchoolDto): AiSchool {
   return {
     id: dto.id,
-    name: dto.name,
+    title: dto.title,
     description: dto.description,
     price: dto.price,
     isEnrolled: dto.is_enrolled,
@@ -128,7 +128,7 @@ export function toHammetAiSchoolCoursesResponse(
 function toHammetAiSchool(dto: HammetAiSchoolDto): AiSchool {
   return {
     id: dto.id,
-    name: dto.name,
+    title: dto.title,
     description: dto.description,
     price: dto.price,
     published: dto.published,
@@ -158,7 +158,7 @@ export function fromCreateAiSchoolRequest(
   req: CreateAiSchoolRequest,
 ): CreateAiSchoolRequestDto {
   return {
-    name: req.name,
+    title: req.title,
     description: req.description,
     price: req.price,
     published: req.published,
@@ -170,7 +170,7 @@ export function toCreateAiSchoolResponse(
 ): CreateAiSchoolResponse {
   return {
     id: dto.id,
-    name: dto.name,
+    title: dto.title,
     description: dto.description,
     price: dto.price,
     published: dto.published,
@@ -183,7 +183,7 @@ export function fromUpdateAiSchoolRequest(
 ): UpdateAiSchoolRequestDto {
   return {
     id,
-    name: req.name,
+    title: req.title,
     description: req.description,
     price: req.price,
     published: req.published,

@@ -147,7 +147,7 @@ export default function AiSchoolsPage() {
                   )}
                 </div>
 
-                <h2 className="text-lg font-semibold tracking-[-0.03em]">{school.name}</h2>
+                <h2 className="text-lg font-semibold tracking-[-0.03em]">{school.title}</h2>
 
                 <p className="mt-1 line-clamp-3 flex-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
                   {school.description}

@@ -47,7 +47,7 @@ export function toStudentProfile(dto: StudentProfileDto): StudentProfile {
 
 function toDeletedCartItem(dto: DeletedCartItemDto): DeletedCartItem {
   return {
-    productName: dto.product_name,
+    title: dto.title,
     productPrice: dto.product_price,
   };
 }
@@ -58,7 +58,7 @@ function toCartItemResponse(dto: CartItemResponseDto): CartItemResponse {
     cartId: dto.cart_id,
     productType: dto.product_type,
     productId: dto.product_id,
-    productName: dto.product_name,
+    title: dto.title,
     productPrice: dto.product_price,
   };
 }
@@ -78,7 +78,7 @@ function toOrderItem(dto: OrderItemDto): OrderItem {
   return {
     productId: dto.product_id,
     productType: dto.product_type,
-    productName: dto.product_name,
+    title: dto.title,
     productPrice: dto.product_price,
   };
 }

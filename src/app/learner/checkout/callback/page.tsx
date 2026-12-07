@@ -51,7 +51,7 @@ function PaystackCallbackContent() {
         setPurchasedItems(
           (parsedOrder.orders ?? []).map((item, index) => ({
             id: item.productId || String(index),
-            title: item.productName,
+            title: item.title,
           })),
         );
       } catch {
