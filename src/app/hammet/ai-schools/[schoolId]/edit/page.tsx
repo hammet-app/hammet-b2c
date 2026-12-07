@@ -46,7 +46,7 @@ export default function EditAiSchoolPage() {
           refreshToken ?? (async () => null)
         );
         if (!active) return;
-        setName(school.name);
+        setName(school.title);
         setDescription(school.description);
         setPrice(String(school.price));
         setPublished(school.published ?? null);
@@ -81,7 +81,7 @@ export default function EditAiSchoolPage() {
     setError("");
     try {
       const body = {
-        name: name.trim(),
+        title: name.trim(),
         description: description.trim(),
         price: parsedPrice,
         published: published ?? undefined,

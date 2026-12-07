@@ -290,7 +290,7 @@ export function HammetShell({ children }: HammetShellProps) {
                 {schools.map((school) => (
                   <Link key={school.id} href={`/hammet/courses/new?schoolId=${encodeURIComponent(school.id)}`} className="flex h-9 items-center gap-2 rounded-lg px-2 text-xs text-slate-500 transition hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-white">
                     <span className="h-1.5 w-1.5 rounded-full bg-purple-500 dark:bg-cyan-400" />
-                    <span className="truncate">{school.name}</span>
+                    <span className="truncate">{school.title}</span>
                   </Link>
                 ))}
               </div>

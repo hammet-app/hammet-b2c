@@ -247,7 +247,7 @@ export default function AiSchoolsPage() {
                     schools.filter(
                       (s) =>
                         !searchQuery.trim() ||
-                        s.name
+                        s.title
                           ?.toLowerCase()
                           .includes(searchQuery.toLowerCase().trim()) ||
                         s.description
@@ -263,7 +263,7 @@ export default function AiSchoolsPage() {
             {schools.filter(
               (s) =>
                 !searchQuery.trim() ||
-                s.name
+                s.title
                   ?.toLowerCase()
                   .includes(searchQuery.toLowerCase().trim()) ||
                 s.description
@@ -291,7 +291,7 @@ export default function AiSchoolsPage() {
                   .filter(
                     (s) =>
                       !searchQuery.trim() ||
-                      s.name
+                      s.title
                         ?.toLowerCase()
                         .includes(searchQuery.toLowerCase().trim()) ||
                       s.description
@@ -372,7 +372,7 @@ export default function AiSchoolsPage() {
                             <div className="flex items-center gap-3.5 mb-3">
                               <QuantumBulbIcon size="lg" />
                               <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-                                {school.name}
+                                {school.title}
                               </h2>
                             </div>
 
@@ -499,7 +499,7 @@ export default function AiSchoolsPage() {
                                     const result = await cartApi.addItem(
                                       {
                                         type: "ai_school",
-                                        title: school.name,
+                                        title: school.title,
                                         price: school.price,
                                         productId: school.id,
                                       },

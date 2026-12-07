@@ -205,9 +205,9 @@ export function CartDropdown() {
                         <div className="flex-1 min-w-0">
                           <h4
                             className="truncate text-sm font-medium text-slate-900 dark:text-white"
-                            title={item.productName}
+                            title={item.title}
                           >
-                            {item.productName}
+                            {item.title}
                           </h4>
                           <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                             {item.productPrice === 0

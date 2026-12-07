@@ -34,7 +34,7 @@ export default function HammetDashboardPage() {
       const courseGroups = await Promise.all(
         schoolData.map(async (school) => {
           const result = await getHammetAiSchoolCourses(school.id, accessToken, onRefresh);
-          return result.courses.map((course) => ({ ...course, schoolName: school.name }));
+          return result.courses.map((course) => ({ ...course, schoolName: school.title }));
         }),
       );
       setSchools(schoolData);
@@ -127,7 +127,7 @@ export default function HammetDashboardPage() {
                   {schools.length ? schools.slice(0, 3).map((school) => (
                     <Link key={school.id} href={`/hammet/ai-schools/${encodeURIComponent(school.id)}/edit`} className="group relative block min-h-40 overflow-hidden rounded-2xl bg-[#EDE9FE] p-6 transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 dark:bg-[#21183A]">
                       <div className="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-purple-400/20 blur-2xl transition-transform duration-300 group-hover:scale-110 dark:bg-purple-400/10" />
-                      <div className="relative"><div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/80 text-purple-700 dark:bg-white/[0.08] dark:text-purple-300"><Building2 className="h-5 w-5" /></div><h3 className="text-base font-semibold tracking-[-0.025em]">{school.name}</h3><p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{school.description}</p><div className="mt-4 flex items-center justify-between"><span className="text-xs font-medium text-slate-500 dark:text-slate-400">{courses.filter((course) => course.aiSchoolId === school.id).length} courses</span><ArrowUpRight className="h-4 w-4 text-purple-700 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 dark:text-cyan-400" /></div></div>
+                      <div className="relative"><div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/80 text-purple-700 dark:bg-white/[0.08] dark:text-purple-300"><Building2 className="h-5 w-5" /></div><h3 className="text-base font-semibold tracking-[-0.025em]">{school.title}</h3><p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{school.description}</p><div className="mt-4 flex items-center justify-between"><span className="text-xs font-medium text-slate-500 dark:text-slate-400">{courses.filter((course) => course.aiSchoolId === school.id).length} courses</span><ArrowUpRight className="h-4 w-4 text-purple-700 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 dark:text-cyan-400" /></div></div>
                     </Link>
                   )) : <div className="rounded-2xl border border-dashed border-purple-300/70 p-6 text-sm text-slate-500 dark:border-white/10 dark:text-slate-400">No AI schools yet. Create the first one to get started.</div>}
                 </div>

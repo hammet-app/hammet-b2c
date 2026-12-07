@@ -152,7 +152,7 @@ export default function CreateAiCoursePage() {
             <label className="block"><span className="mb-2 block text-sm font-medium">School</span>
               <select value={selectedSchoolId} onChange={(event) => setSelectedSchoolId(event.target.value)} className={inputClassName} disabled={loadingSchools}>
                 <option value="">Select a school</option>
-                {schools.map((school) => <option key={school.id} value={school.id}>{school.name}</option>)}
+                {schools.map((school) => <option key={school.id} value={school.id}>{school.title}</option>)}
               </select>
               {loadingSchools && <span className="mt-2 block text-xs text-slate-400">Loading schools...</span>}
             </label>

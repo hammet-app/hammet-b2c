@@ -300,7 +300,7 @@ export default function MyLearningPage() {
                       <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500/15 to-indigo-500/10 text-purple-600 border border-purple-500/20 shadow-xs dark:from-cyan-500/15 dark:to-purple-500/10 dark:text-cyan-300 dark:border-cyan-400/20">
                         <SchoolVibrantIcon
                           schoolId={school.id}
-                          schoolName={school.name}
+                          schoolName={school.title}
                           size="md"
                         />
                       </div>
@@ -310,7 +310,7 @@ export default function MyLearningPage() {
                     </div>
 
                     <h3 className="text-lg font-bold text-slate-900 group-hover:text-purple-700 transition-colors dark:text-white dark:group-hover:text-cyan-300 line-clamp-1">
-                      {school.name}
+                      {school.title}
                     </h3>
                     <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
                       {school.description}
@@ -431,7 +431,7 @@ export default function MyLearningPage() {
                           <BookOpen className="h-4 w-4" />
                         </div>
                         <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                          {school?.name ?? "AI School"}
+                          {school?.title ?? "AI School"}
                         </h3>
                         <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300">
                           {schoolCourses.length}{" "}

@@ -24,12 +24,12 @@ export type CartItemResponseDto = {
   cart_id: string;
   product_type: string;
   product_id: string;
-  product_name: string;
+  title: string;
   product_price: number;
 };
 
 export type DeletedCartItemDto = {
-  product_name: string;
+  title: string;
   product_price: number;
 };
 
@@ -48,7 +48,7 @@ export type CartItemDto = {
 export interface OrderItemDto {
   product_id: string;
   product_type: BackendProductTypeDto;
-  product_name: string;
+  title: string;
   product_price: number;
 }
 

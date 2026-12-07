@@ -89,11 +89,7 @@ export default function CheckoutPage() {
       return order.orders.map((item: any) => ({
         productId: item.productId ?? item.product_id ?? item.id ?? "",
         productType: item.productType ?? item.product_type ?? "course",
-        productName:
-          item.productName ??
-          item.product_name ??
-          item.title ??
-          "Course",
+        title: item.title ?? "Course",
         productPrice: Number(
           item.productPrice ?? item.product_price ?? item.price ?? 0,
         ),
@@ -103,7 +99,7 @@ export default function CheckoutPage() {
 
   const invalidItems = useMemo(() => {
     return (order?.invalid ?? []).map((item: any) => ({
-      productName: item.productName ?? item.product_name ?? "Unavailable Track",
+      title: item.title ?? "Unavailable Track",
       productPrice: Number(
         item.productPrice ?? item.product_price ?? item.price ?? 0,
       ),
@@ -320,10 +316,10 @@ export default function CheckoutPage() {
                 <div className="mt-3 space-y-2">
                   {invalidItems.map((item, index) => (
                     <div
-                      key={`${item.productName}-${index}`}
+                      key={`${item.title}-${index}`}
                       className="flex justify-between gap-3 text-sm text-amber-900 dark:text-amber-200"
                     >
-                      <span>{item.productName}</span>
+                      <span>{item.title}</span>
                       <span className="shrink-0">
                         ₦{(item.productPrice ?? 0).toLocaleString()}
                       </span>
@@ -406,7 +402,7 @@ export default function CheckoutPage() {
                               </span>
                             </div>
                             <h3 className="mt-1 font-bold text-slate-900 dark:text-white sm:text-base">
-                              {item.productName}
+                              {item.title}
                             </h3>
                             <div className="mt-1 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                               <Award className="h-3.5 w-3.5 text-amber-500" />
@@ -433,7 +429,7 @@ export default function CheckoutPage() {
                               }}
                               className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-500/10 transition"
                               title="Remove item"
-                              aria-label={`Remove ${item.productName}`}
+                              aria-label={`Remove ${item.title}`}
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
