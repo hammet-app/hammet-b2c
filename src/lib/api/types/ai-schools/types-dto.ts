@@ -7,7 +7,7 @@ import { PaginationDto } from "../support";
 // GET /api/v1/learner/ai-schools
 export type AiSchoolDto = {
   id: string;
-  name: string;
+  title: string;
   description: string;
   price: number;
   is_entitled: boolean;
@@ -18,7 +18,7 @@ export type AiSchoolDto = {
 
 export type HammetAiSchoolDto = {
   id: string;
-  name: string;
+  title: string;
   description: string;
   price: number;
   published: boolean;
@@ -75,7 +75,7 @@ export type HammetAiSchoolCoursesResponseDto = {
 
 // POST /api/v1/hammet/create/ai_school
 export type CreateAiSchoolRequestDto = {
-  name: string;
+  title: string;
   description: string;
   price: number;
   published: boolean;
@@ -83,7 +83,7 @@ export type CreateAiSchoolRequestDto = {
 
 export type CreateAiSchoolResponseDto = {
   id: string;
-  name: string;
+  title: string;
   description: string;
   price: number;
   published?: boolean;

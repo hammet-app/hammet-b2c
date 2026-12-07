@@ -63,7 +63,7 @@ export default function CreateAiSchoolPage() {
     setError("");
     try {
       const body = {
-        name: name.trim(),
+        title: name.trim(),
         description: description.trim(),
         price: parsedPrice,
         published,

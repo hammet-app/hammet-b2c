@@ -134,7 +134,7 @@ function AiCoursesContent() {
             )}
             {schools.map((school) => (
               <option key={school.id} value={school.id}>
-                {school.name}
+                {school.title}
               </option>
             ))}
           </select>

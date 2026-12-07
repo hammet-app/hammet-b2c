@@ -63,7 +63,7 @@ function toAISchoolEntitlement(
 ): AISchoolEntitlement {
   return {
     id: dto.id,
-    name: dto.name,
+    title: dto.title,
     description: dto.description,
     isEntitled: dto.is_entitled,
     isEnrolled: dto.is_enrolled,

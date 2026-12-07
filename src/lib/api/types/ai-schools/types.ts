@@ -7,7 +7,7 @@ import { Pagination } from "../support";
 // GET /api/v1/learner/ai-schools
 export type AiSchool = {
   id: string;
-  name: string;
+  title: string;
   isEntitled: boolean;
   isEnrolled: boolean;
   hasFinished: boolean;
@@ -56,7 +56,7 @@ export type HammetAiSchoolCoursesResponse = {
 
 // POST /api/v1/hammet/create/ai_school
 export type CreateAiSchoolRequest = {
-  name: string;
+  title: string;
   description: string;
   price: number;
   published: boolean;
@@ -64,7 +64,7 @@ export type CreateAiSchoolRequest = {
 
 export type CreateAiSchoolResponse = {
   id: string;
-  name: string;
+  title: string;
   description: string;
   price: number;
   published?: boolean;

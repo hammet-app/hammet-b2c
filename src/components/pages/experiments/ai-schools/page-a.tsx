@@ -94,9 +94,9 @@ export default function AiSchoolsPage() {
                 >
                   <div className="mb-4">
                     <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500/15 via-indigo-500/10 to-cyan-500/10 border border-purple-500/25 shadow-sm">
-                      <SchoolVibrantIcon schoolId={school.id} schoolName={school.name} size="md" />
+                      <SchoolVibrantIcon schoolId={school.id} schoolName={school.title} size="md" />
                     </div>
-                    <h2 className="text-lg font-semibold tracking-[-0.03em]">{school.name}</h2>
+                    <h2 className="text-lg font-semibold tracking-[-0.03em]">{school.title}</h2>
                   </div>
                   
                   <p className="mb-6 flex-1 text-sm leading-6 text-slate-500 dark:text-slate-400 line-clamp-3">
