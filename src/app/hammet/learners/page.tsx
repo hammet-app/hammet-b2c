@@ -186,7 +186,7 @@ export default function HammetLearnersPage() {
                   AI school
                   <select value={selectedSchoolId} onChange={(event) => { setSelectedSchoolId(event.target.value); setCourses([]); setSelectedCourseId(""); setCourseLoading(Boolean(event.target.value)); }} className="min-h-11 rounded-xl border border-slate-200 bg-white px-3 dark:border-white/10 dark:bg-slate-900">
                     <option value="">Select an AI school</option>
-                    {schools.map((school) => <option key={school.id} value={school.id}>{school.name}</option>)}
+                    {schools.map((school) => <option key={school.id} value={school.id}>{school.title}</option>)}
                   </select>
                 </label>
                 {exportType === "course" && (

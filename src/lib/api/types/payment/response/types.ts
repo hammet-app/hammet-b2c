@@ -23,7 +23,7 @@ export type CartItemResponse = {
   cartId: string;
   productType: string;
   productId: string;
-  productName: string;
+  title: string;
   productPrice: number;
 };
 
@@ -40,14 +40,14 @@ export type CartItem = {
 };
 
 export interface DeletedCartItem {
-  productName: string;
+  title: string;
   productPrice: number;
 }
 
 export interface OrderItem {
   productId: string;
   productType: BackendProductType;
-  productName: string;
+  title: string;
   productPrice: number;
 }
 

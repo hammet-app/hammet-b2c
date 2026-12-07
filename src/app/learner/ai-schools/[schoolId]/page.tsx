@@ -65,9 +65,9 @@ export default function AiSchoolDetailsPage({
           (s) =>
             s.id === schoolId ||
             (schoolId === "school-ai-foundations" &&
-              s.name.toLowerCase().includes("foundation")) ||
+              s.title.toLowerCase().includes("foundation")) ||
             (schoolId === "school-ai-safety" &&
-              s.name.toLowerCase().includes("safety")),
+              s.title.toLowerCase().includes("safety")),
         );
         if (currentSchool) {
           setSchool(currentSchool);
@@ -166,7 +166,7 @@ export default function AiSchoolDetailsPage({
           >
             <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-purple-600 dark:text-cyan-400">
               <BookOpen className="h-3.5 w-3.5" />
-              {school?.name}
+              {school?.title}
             </div>
 
             <h1 className="text-3xl font-bold tracking-[-0.045em] text-slate-950 sm:text-4xl dark:text-white">
@@ -211,7 +211,7 @@ export default function AiSchoolDetailsPage({
                         properties: { schoolId, price: fullSchoolPrice },
                       });
                       const result = await cartApi.addItem({
-                          title: school?.name ?? "",
+                          title: school?.title ?? "",
                           price: school?.price ?? 0,
                           type: "ai_school",
                           productId: school?.id ?? "",
@@ -257,8 +257,8 @@ export default function AiSchoolDetailsPage({
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
               <input
                 type="text"
-                aria-label={`Search ${school?.name ?? "school"} courses`}
-                placeholder={`Search ${school?.name} courses...`}
+                aria-label={`Search ${school?.title ?? "school"} courses`}
+                placeholder={`Search ${school?.title} courses...`}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full rounded-2xl border border-black/[0.08] bg-white py-2.5 pl-10 pr-9 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 dark:border-white/10 dark:bg-white/[0.03] dark:text-white dark:placeholder:text-slate-500"

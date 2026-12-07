@@ -44,7 +44,7 @@ export function fromCartItemResponseDto(
     id: dto.id,
     cartId: dto.cart_id,
     productType: typeMap,
-    productName: dto.product_name,
+    title: dto.title,
     productId: dto.product_id,
     productPrice: dto.product_price,
   };

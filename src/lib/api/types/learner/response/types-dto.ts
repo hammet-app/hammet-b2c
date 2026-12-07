@@ -1,6 +1,6 @@
 export interface AISchoolEntitlementDto {
   id: string;
-  name: string;
+  title: string;
   description: string;
   is_entitled: boolean;
   is_enrolled: boolean;

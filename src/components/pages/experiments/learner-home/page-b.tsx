@@ -221,7 +221,7 @@ export default function LearnerHomePage() {
                 </div>
 
                 <h2 className="max-w-xl text-3xl font-bold tracking-[-0.045em] sm:text-4xl lg:text-5xl">
-                  {school?.name ??
+                  {school?.title ??
                     (schoolLoading
                       ? "Loading your featured school…"
                       : "Explore your learning journey")}
@@ -357,7 +357,7 @@ export default function LearnerHomePage() {
                     <GraduationCap className="h-6 w-6" />
                   </div>
                   <h3 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-                    {school?.name ??
+                    {school?.title ??
                       (schoolLoading ? "Loading featured school…" : "No featured school available")}
                   </h3>
                 </div>
